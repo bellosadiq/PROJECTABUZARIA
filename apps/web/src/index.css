@@ -1,0 +1,167 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans:    'Source Sans 3', sans-serif;
+  --font-display: 'Manrope', sans-serif;
+
+  /* Ink — near-blacks and dark blues */
+  --color-ink-950: #07111f;
+  --color-ink-900: #0e1b2d;
+  --color-ink-800: #1d314d;
+  --color-ink-700: #2c4a6e;
+  --color-ink-200: #d7e1ed;
+
+  /* Sand — warm off-whites */
+  --color-sand-50:  #f7f5ef;
+  --color-sand-100: #efe8da;
+  --color-sand-200: #e3d9c1;
+  --color-sand-300: #d4c6a5;
+
+  /* Brand accents */
+  --color-teal-400: #2aa8b0;
+  --color-teal-500: #107980;
+  --color-teal-600: #0c6068;
+  --color-gold-400: #d0a34d;
+  --color-gold-500: #b8872c;
+}
+
+/*
+ * Base resets must live inside @layer base so that Tailwind utility classes
+ * (which are in @layer utilities) can override them in the cascade.
+ * Any rule placed OUTSIDE a @layer beats ALL layered styles regardless of
+ * specificity — which is why `a { color: inherit }` was overriding text
+ * colour utilities on NavLink anchors.
+ */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    color: #102033;
+
+    /* Layered background: subtle teal glow + warm sand gradient */
+    background:
+      radial-gradient(ellipse 60% 40% at 90% 0%,  rgba(16, 121, 128, 0.15), transparent),
+      radial-gradient(ellipse 50% 35% at 10% 100%, rgba(208, 163, 77, 0.08), transparent),
+      linear-gradient(175deg, #f2efea 0%, #ece8df 40%, #f8f6f2 100%);
+
+    font-synthesis:          none;
+    text-rendering:          optimizeLegibility;
+    -webkit-font-smoothing:  antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  /* colour: inherit so links don't go browser-blue by default, but this rule
+     is now inside @layer base so Tailwind utilities can still override it */
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  main {
+    scroll-behavior: smooth;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────
+ * Print styles  –  hide app chrome; only the <main> content
+ * area (the report workspace) is sent to the printer / PDF.
+ * ───────────────────────────────────────────────────────────── */
+@media print {
+  /* Reset page chrome */
+  body {
+    background: white !important;
+    color: #000 !important;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Hide the outer decorative wrapper */
+  body > #root > div,
+  body > #root > div > div {
+    box-shadow:   none !important;
+    border:       none !important;
+    border-radius: 0   !important;
+    background:   white !important;
+  }
+
+  /* Hide header (top bar with logo + user) */
+  header {
+    display: none !important;
+  }
+
+  /* Hide sidebar navigation */
+  aside {
+    display: none !important;
+  }
+
+  /* Hide non-print buttons (download, filter tabs, etc.) */
+  button,
+  [data-no-print] {
+    display: none !important;
+  }
+
+  /* Make the main content span the full page */
+  main {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Reset any grid / flex layouts so the page flows naturally */
+  .grid,
+  [class*="grid-cols"] {
+    display: block !important;
+  }
+
+  /* Remove decorative shadows and borders from cards */
+  [class*="shadow"],
+  [class*="rounded"] {
+    box-shadow:    none !important;
+    border-radius: 4px !important;
+  }
+
+  /* Ensure tables print legibly */
+  table {
+    page-break-inside: auto;
+    border-collapse: collapse;
+    width: 100%;
+  }
+
+  tr { page-break-inside: avoid; page-break-after: auto; }
+  thead { display: table-header-group; }
+  tfoot { display: table-footer-group; }
+
+  /* Keep report sections together when possible */
+  section,
+  article {
+    page-break-inside: avoid;
+  }
+
+  /* Remove the decorative page background wrapper */
+  .min-h-screen {
+    min-height: unset !important;
+    padding: 0 !important;
+  }
+}

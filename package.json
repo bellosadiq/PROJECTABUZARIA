@@ -1,0 +1,20 @@
+{
+  "name": "student-result-management-system",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev --workspace @srms/api\" \"npm run dev --workspace @srms/web\"",
+    "dev:api": "npm run dev --workspace @srms/api",
+    "dev:web": "npm run dev --workspace @srms/web",
+    "build": "npm run build --workspace @srms/web",
+    "lint": "npm run lint --workspace @srms/web",
+    "test": "npm run test --workspace @srms/api"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
+
