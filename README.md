@@ -39,15 +39,18 @@ cp apps/api/.env.example apps/api/.env
 cp apps/web/.env.example apps/web/.env
 ```
 
-3. Start MongoDB locally, then seed the default admin account:
+3. Start MongoDB locally, then seed everything in one command:
+
+```bash
+npm run seed:all
+```
+
+This runs the default admin seed first, then the sample academic data chain.
+
+4. If you want to run them separately:
 
 ```bash
 npm run seed:admin --workspace @srms/api
-```
-
-4. Seed the sample academic data:
-
-```bash
 npm run seed:demo --workspace @srms/api
 ```
 

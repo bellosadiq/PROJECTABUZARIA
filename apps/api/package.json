@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "nodemon src/server.js",
     "start": "node src/server.js",
+    "seed:all": "npm run seed:admin && npm run seed:demo",
     "seed:admin": "node src/seeds/seedAdmin.js",
     "seed:staff": "node src/seeds/seedStaff.js",
     "seed:departments": "node src/seeds/seedDepartments.js",
